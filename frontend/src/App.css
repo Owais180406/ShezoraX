@@ -3537,6 +3537,7 @@ input:focus-visible {
 
 .settings-navigation-copy {
   min-width: 0;
+  margin-left: 10px;
 }
 
 .settings-navigation-copy strong {
