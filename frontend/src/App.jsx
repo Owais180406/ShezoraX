@@ -8716,57 +8716,6 @@ const matchingVoice = languageVoices.find(voice => {
               </div>
             </div>
           </section>
-
-
-          <section className="suggestion-section">
-            <span className="eyebrow">{t("EXPLORE SHEZORAX")}</span>
-
-            <div className="explore-suggestions">
-              {exploreLoading && exploreSuggestions.length === 0 ? (
-                <div className="explore-loading">
-                  Discovering something interesting for you...
-                </div>
-              ) : exploreError && exploreSuggestions.length === 0 ? (
-                <div className="explore-error">
-                  {exploreError}
-
-                  <button
-                    type="button"
-                    onClick={() => loadExploreSuggestions(true)}
-                  >
-                    Try Again
-                  </button>
-                </div>
-              ) : (
-                exploreSuggestions.map((suggestion, index) => (
-                  <button
-                    type="button"
-                    className="explore-suggestion"
-                    key={`${suggestion.title}-${index}`}
-                    onClick={() => sendMessage(suggestion.prompt)}
-                  >
-                    <span className="explore-suggestion-title">
-                      {suggestion.title}
-                    </span>
-
-                    <span className="explore-suggestion-description">
-                      {suggestion.description}
-                    </span>
-                  </button>
-                ))
-              )}
-            </div>
-
-            <button
-              type="button"
-              className="explore-refresh"
-              onClick={() => loadExploreSuggestions(true)}
-              disabled={exploreLoading}
-            >
-              {exploreLoading ? "Discovering..." : "Discover More"}
-            </button>
-          </section>
-
         </>
       );
     }
