@@ -6938,6 +6938,132 @@ const removeShezoraFile = (index) => {
   const [createLoading, setCreateLoading] = useState(false);
   const [createListening, setCreateListening] = useState(false);
 
+
+const [exploreSuggestions, setExploreSuggestions] = useState([]);
+const [exploreLoading, setExploreLoading] = useState(false);
+const [exploreError, setExploreError] = useState("");
+
+const getExploreDateKey = () => {
+  const now = new Date();
+
+  const year = now.getFullYear();
+  const month = String(now.getMonth() + 1).padStart(2, "0");
+  const day = String(now.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+const getTimeOfDay = () => {
+  const hour = new Date().getHours();
+
+  if (hour >= 5 && hour < 12) return "Morning";
+  if (hour >= 12 && hour < 17) return "Afternoon";
+  if (hour >= 17 && hour < 21) return "Evening";
+
+  return "Night";
+};
+
+const loadExploreSuggestions = async (forceRefresh = false) => {
+  const dateKey = getExploreDateKey();
+  const cacheKey = `shezorax-explore-${dateKey}`;
+
+  // Reuse today's suggestions when available.
+  if (!forceRefresh) {
+    const cached = localStorage.getItem(cacheKey);
+
+    if (cached) {
+      try {
+        const parsed = JSON.parse(cached);
+
+        if (
+          Array.isArray(parsed) &&
+          parsed.length === 4
+        ) {
+          setExploreSuggestions(parsed);
+          return;
+        }
+      } catch {
+        localStorage.removeItem(cacheKey);
+      }
+    }
+  }
+
+  setExploreLoading(true);
+  setExploreError("");
+
+  try {
+    const previousTitles = exploreSuggestions.map(
+      item => item.title
+    );
+
+    const response = await fetch(
+      `${API_BASE}/api/explore-suggestions`,
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          history: messages
+            .slice(-12)
+            .map(item => ({
+              role:
+                item.role === "assistant" ||
+                item.role === "model"
+                  ? "assistant"
+                  : "user",
+              content: item.content
+            })),
+
+          mood: "",
+          language: selectedLanguage || "English",
+          timeOfDay: getTimeOfDay(),
+          dateKey,
+          exclude: previousTitles
+        })
+      }
+    );
+
+    const data = await response.json();
+
+    if (!response.ok || !data.success) {
+      throw new Error(
+        data.error || "Unable to load suggestions."
+      );
+    }
+
+    if (
+      !Array.isArray(data.suggestions) ||
+      data.suggestions.length !== 4
+    ) {
+      throw new Error("Invalid suggestions response.");
+    }
+
+    setExploreSuggestions(data.suggestions);
+
+    // Save today's suggestions.
+    localStorage.setItem(
+      cacheKey,
+      JSON.stringify(data.suggestions)
+    );
+
+  } catch (error) {
+    console.error("Explore Suggestions:", error);
+
+    setExploreError(
+      "Unable to load suggestions. Please try again."
+    );
+  } finally {
+    setExploreLoading(false);
+  }
+};
+
+// Load Explore Suggestions when App opens
+useEffect(() => {
+  loadExploreSuggestions();
+}, []);
+
+
 const openCreateTool = (toolId) => {
   setSelectedCreateTool(toolId);
   setActivePage("Create");
@@ -8591,22 +8717,56 @@ const matchingVoice = languageVoices.find(voice => {
             </div>
           </section>
 
+
           <section className="suggestion-section">
             <span className="eyebrow">{t("EXPLORE SHEZORAX")}</span>
 
-            <div className="suggestion-grid">
-              {suggestions.map((item) => (
-                <button
-                  type="button"
-                  className="suggestion-card"
-                  key={item}
-                  onClick={() => sendMessage(item)}
-                >
-                  {t(item)}
-                </button>
-              ))}
+            <div className="explore-suggestions">
+              {exploreLoading && exploreSuggestions.length === 0 ? (
+                <div className="explore-loading">
+                  Discovering something interesting for you...
+                </div>
+              ) : exploreError && exploreSuggestions.length === 0 ? (
+                <div className="explore-error">
+                  {exploreError}
+
+                  <button
+                    type="button"
+                    onClick={() => loadExploreSuggestions(true)}
+                  >
+                    Try Again
+                  </button>
+                </div>
+              ) : (
+                exploreSuggestions.map((suggestion, index) => (
+                  <button
+                    type="button"
+                    className="explore-suggestion"
+                    key={`${suggestion.title}-${index}`}
+                    onClick={() => sendMessage(suggestion.prompt)}
+                  >
+                    <span className="explore-suggestion-title">
+                      {suggestion.title}
+                    </span>
+
+                    <span className="explore-suggestion-description">
+                      {suggestion.description}
+                    </span>
+                  </button>
+                ))
+              )}
             </div>
+
+            <button
+              type="button"
+              className="explore-refresh"
+              onClick={() => loadExploreSuggestions(true)}
+              disabled={exploreLoading}
+            >
+              {exploreLoading ? "Discovering..." : "Discover More"}
+            </button>
           </section>
+
         </>
       );
     }

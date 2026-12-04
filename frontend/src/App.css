@@ -5609,3 +5609,53 @@ input:focus-visible {
   font-size: 11px;
 }
 
+
+/* =========================================
+   EXPLORE SHEZORAX DYNAMIC SUGGESTIONS
+========================================= */
+
+.explore-suggestions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.explore-suggestion {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 16px;
+    text-align: left;
+    border: 1px solid var(--border-color);
+    border-radius: 14px;
+    background: var(--card-background);
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.explore-suggestion:hover {
+    border-color: #C6A66B;
+    transform: translateY(-2px);
+}
+
+.explore-suggestion-title {
+    font-weight: 600;
+}
+
+.explore-suggestion-description {
+    font-size: 13px;
+    opacity: 0.7;
+    line-height: 1.5;
+}
+
+.explore-refresh {
+    margin-top: 14px;
+    cursor: pointer;
+}
+
+@media (max-width: 600px) {
+    .explore-suggestions {
+        grid-template-columns: 1fr;
+    }
+}
