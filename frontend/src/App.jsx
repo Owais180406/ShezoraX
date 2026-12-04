@@ -7048,14 +7048,14 @@ const loadExploreSuggestions = async (forceRefresh = false) => {
     );
 
   } catch (error) {
-    console.error("Explore Suggestions:", error);
+  console.error("Explore Suggestions:", error);
 
-    setExploreError(
-      "Unable to load suggestions. Please try again."
-    );
-  } finally {
-    setExploreLoading(false);
-  }
+  setExploreError(
+    error?.message || "Unable to load suggestions. Please try again."
+  );
+} finally {
+  setExploreLoading(false);
+}
 };
 
 // Load Explore Suggestions when App opens
