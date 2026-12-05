@@ -5601,3 +5601,13 @@ input:focus-visible {
     margin-top: 14px;
     cursor: pointer;
 }
+
+/* SETTINGS VOICE PROFESSIONAL LOGOS */
+
+.settings-voice-logo {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+}

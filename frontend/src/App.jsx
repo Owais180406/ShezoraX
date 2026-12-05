@@ -6820,12 +6820,14 @@ const SETTINGS_VOICES = [
     name: "Zeenora",
     gender: "Female",
     description: "ShezoraX female AI voice",
+    logo: "/zeenora-female-logo.png",
   },
   {
     id: "Faaz",
     name: "Faaz",
     gender: "Male",
     description: "ShezoraX male AI voice",
+    logo: "/faaz-male-logo.png",
   },
 ];
 
@@ -9192,27 +9194,13 @@ function renderCreateWorkspace() {
                                   setSelectedVoice(voice.id)
                                 }
                               >
-                                <span className={"settings-voice-avatar " + genderClass}>
-                                  {isFemale ? (
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                      <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" />
-                                      <path d="M8 14c0-1 .5-2 1.5-2.5" />
-                                      <path d="M16 14c0-1-.5-2-1.5-2.5" />
-                                      <path d="M9 18h6" />
-                                      <path d="M10 22h4" />
-                                      <path d="M12 14v4" />
-                                      <path d="M12 18v4" />
-                                    </svg>
-                                  ) : (
-                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                                      <path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4 4 4 0 0 1-4-4V6a4 4 0 0 1 4-4z" />
-                                      <path d="M8.5 11.5C7 12 6 13.5 6 15" />
-                                      <path d="M15.5 11.5C17 12 18 13.5 18 15" />
-                                      <path d="M6 15v3c0 1 1 2 2 2h8c1 0 2-1 2-2v-3" />
-                                      <path d="M12 12v8" />
-                                    </svg>
-                                  )}
-                                </span>
+                              <span className={"settings-voice-avatar " + genderClass}>
+  <img
+    src={voice.logo}
+    alt={voice.name}
+    className="settings-voice-logo"
+  />
+</span>
 
                                 <span className="settings-voice-copy">
                                   <strong>{voice.name}</strong>
