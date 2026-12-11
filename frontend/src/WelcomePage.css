@@ -164,7 +164,7 @@
 
 .sx-hero {
   position: relative;
-  min-height: 760px;
+  min-height: 860px;
   padding: 55px 20px 0;
   text-align: center;
   overflow: hidden;
@@ -587,9 +587,9 @@
   }
 
   .sx-hero {
-    min-height: 700px;
-    padding-top: 65px;
-  }
+  min-height: 800px;
+  padding-top: 65px;
+}
 
   .sx-character-area {
     width: 100%;
