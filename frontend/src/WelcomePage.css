@@ -7,8 +7,10 @@
 }
 
 .sx-welcome {
+  width: 100%;
   min-height: 100vh;
-  padding: 18px;
+  margin: 0;
+  padding: 0;
   color: #f7f2ff;
   font-family: 'DM Sans', sans-serif;
   overflow: hidden;
@@ -35,18 +37,17 @@
 .sx-container {
   position: relative;
   width: 100%;
-  max-width: 1600px;
-  min-height: calc(100vh - 36px);
-  margin: auto;
+  max-width: none;
+  min-height: 100vh;
+  margin: 0;
   padding: 10px;
 
-  border: 1px solid rgba(255,255,255,.55);
-  border-radius: 35px;
+  border: none;
+  border-radius: 0;
 
   background: #08070c;
 
-  box-shadow:
-    0 25px 80px rgba(40,20,80,.25);
+  box-shadow: none;
 }
 
 /* NAVBAR */

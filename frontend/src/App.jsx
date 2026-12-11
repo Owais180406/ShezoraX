@@ -9553,12 +9553,27 @@ function renderCreateWorkspace() {
         </section>
       );
     }
-
     return null;
   };
 
+  // Render the Welcome Page independently from the main app layout.
+  if (activePage === "Home") {
+    return (
+      <WelcomePage
+        onStart={(prompt) => {
+          if (prompt && prompt.trim()) {
+            sendMessage(prompt);
+          } else {
+            setActivePage("AI Chat");
+          }
+        }}
+      />
+    );
+  }
+
   return (
     <div className="app dark-mode">
+
       <div className="real-universe-background">
         <SpaceScene />
         <div className="universe-overlay" />
