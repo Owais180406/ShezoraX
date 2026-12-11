@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import "./App.css";
-
+import WelcomePage from "./WelcomePage";
 
 const API_BASE =
   import.meta.env.VITE_API_BASE_URL ||
@@ -8590,137 +8590,12 @@ const matchingVoice = languageVoices.find(voice => {
 
   const renderModule = () => {
     if (activePage === "Home") {
-      return (
-        <>
-          <section className="hero-section">
-            <div className="hero-content">
-              <div className="status-pill">
-                <span className="status-dot" />
-                {t("ShezoraX AI Online")}
-              </div>
-
-              <h1 className="greeting">
-                {t(getGreeting())}, {userName}.
-              </h1>
-
-              <p className="hero-description">
-                {t("Your intelligent personal AI workspace for learning, creating, exploring and getting things done.")}
-              </p>
-
-              <div className="hero-time">
-                <strong>{formatTime(currentTime)}</strong>
-                <span>{formatDate(currentTime)}</span>
-              </div>
-            </div>
-          </section>
-
-          <section className="chat-section">
-            <div className="chat-card">
-              <div className="chat-header">
-                <div>
-                  <span className="eyebrow">{t("PERSONAL AI")}</span>
-                  <h2>{t("What can I help you with?")}</h2>
-                </div>
-
-                <button
-                  type="button"
-                  className={
-                    "voice-button " +
-                    (isListening ? "active" : "")
-                  }
-                  onClick={() => startListening("general")}
-                >
-                  {isListening ? t("Listening\u2026") : t("Speak")}
-                </button>
-              </div>
-
-              <div className="conversation">
-                {messages.length === 0 ? (
-                  <div className="empty-chat-state">
-                    <span>{t("READY")}</span>
-                    <strong>
-                      {t("Ask ShezoraX anything.")}
-                    </strong>
-                    <p>
-                      {t("You can also use the microphone or one of the quick prompts below.")}
-                    </p>
-                  </div>
-                ) : (
-                  messages.map((item, index) => (
-                    <div
-                      key={`${item.role}-${index}`}
-                      className={
-                        "message-row " +
-                        (item.role === "user"
-                          ? "user-message"
-                          : "ai-message")
-                      }
-                    >
-                      <span className="message-role">
-                        {item.role === "user"
-                          ? t("YOU")
-                          : t("SHEZORAX")}
-                      </span>
-                      <div className="message-bubble">
-                        {item.text}
-                      </div>
-                    </div>
-                  ))
-                )}
-
-                {loading && (
-                  <div className="message-row ai-message">
-                    <span className="message-role">{t("SHEZORAX")}</span>
-                    <div className="message-bubble typing">
-                      {t("Thinking\u2026")}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              <div className="prompt-box">
-                <textarea
-                  ref={chatInputRef}
-                  value={message}
-                  onChange={(event) => setMessage(event.target.value)}
-                  onKeyDown={handleGeneralKeyDown}
-                  placeholder={t("Ask ShezoraX anything\u2026")}
-                  rows={3}
-                />
-
-                <div className="prompt-actions">
-                  <span>{t("Voice input is available")}</span>
-
-                  <div className="prompt-action-group">
-                    <button
-                      type="button"
-                      className={
-                        "listen-button " +
-                        (isListening ? "active" : "")
-                      }
-                      onClick={() => startListening("general")}
-                    >
-                      {isListening ? t("Stop mic") : t("Voice")}
-                    </button>
-
-                    <button
-                      type="button"
-                      className="send-button"
-                      onClick={sendMessage}
-                      disabled={loading || !message.trim()}
-                      aria-label={t("Send")}
-                      title={t("Send")}
-                    >
-                      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><line x1="22" y1="2" x2="11" y2="13" /><polygon points="22 2 15 22 11 13 2 9 22 2" /></svg>
-                    </button>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-        </>
-      );
-    }
+  return (
+    <WelcomePage
+      onStart={(prompt) => sendMessage(prompt)}
+    />
+  );
+}
 
     if (activePage === "AI Chat") {
       return (
