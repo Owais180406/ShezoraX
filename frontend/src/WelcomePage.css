@@ -339,7 +339,7 @@
   bottom: 0;
 
   width: min(780px, 85vw);
-  height: 410px;
+  height: 470px;
 
   transform: translateX(-50%);
   pointer-events: none;
@@ -402,7 +402,7 @@
   z-index: 3;
 
   left: 50%;
-  bottom: 25px;
+  bottom: 0;
 
   height: 405px;
   max-width: 70%;
