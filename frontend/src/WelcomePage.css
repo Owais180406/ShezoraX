@@ -164,7 +164,7 @@
 
 .sx-hero {
   position: relative;
-  min-height: 860px;
+  min-height: 1050px;
   padding: 55px 20px 0;
   text-align: center;
   overflow: hidden;
@@ -587,7 +587,7 @@
   }
 
   .sx-hero {
-  min-height: 800px;
+  min-height: 950px;
   padding-top: 65px;
 }
 
@@ -641,7 +641,7 @@
   }
 
   .sx-hero {
-    min-height: 690px;
+    min-height: 850px;
     padding: 60px 12px 0;
   }
 
