@@ -9362,9 +9362,16 @@ function renderCreateWorkspace() {
                     </div>
 
                     <div className="settings-provider-card google-provider">
-                      <div className="settings-provider-icon">
-                        G
-                      </div>
+                      
+<div className="settings-provider-icon">
+  <svg viewBox="0 0 48 48" width="25" height="25" aria-hidden="true">
+    <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
+    <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.74 7.18l7.73 6C44.43 38.07 46.98 31.92 46.98 24.55z"/>
+    <path fill="#FBBC05" d="M10.53 28.59A14.4 14.4 0 0 1 9.75 24c0-1.59.27-3.13.76-4.59l-7.98-6.19A23.9 23.9 0 0 0 0 24c0 3.87.93 7.52 2.56 10.78l7.97-6.19z"/>
+    <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.91-5.8l-7.73-6c-2.14 1.45-4.89 2.3-8.18 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
+  </svg>
+</div>
+
 
                       <div className="settings-provider-copy">
                         <strong>{t("Google")}</strong>
@@ -9408,9 +9415,13 @@ function renderCreateWorkspace() {
                     </div>
 
                     <div className="settings-provider-card apple-provider">
-                      <div className="settings-provider-icon">
-                        
-                      </div>
+                      
+<div className="settings-provider-icon">
+  <svg viewBox="0 0 384 512" width="22" height="25" aria-hidden="true">
+    <path fill="currentColor" d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.8-44.6-35.6-2.8-74.5 20.8-88.8 20.8-15.1 0-49.6-19.8-76.7-19.8C62.5 141.3 0 184.1 0 273.7c0 26.5 4.9 53.9 14.7 82.1 13.1 36.7 60.4 126.6 109.7 125.1 25.8-.6 44-18.3 77-18.3 32 0 48.9 18.3 77.7 18.3 49.7-.7 92.5-82.4 105-119.2-66.7-31.4-65.4-91.1-65.4-93zm-56.6-164.3c27.4-32.5 24.9-62.2 24.1-72.9-24.2 1.4-52.2 16.5-68.1 35-17.5 19.8-27.8 44.3-25.6 72 26.2 2 50.1-11.5 69.6-34.1z"/>
+  </svg>
+</div>
+
 
                       <div className="settings-provider-copy">
                         <strong>{t("Apple ID")}</strong>
