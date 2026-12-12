@@ -741,3 +741,85 @@
     transition: none !important;
   }
 }
+
+/* GOOGLE AND APPLE BUTTONS */
+
+.sx-auth-buttons {
+  width: min(100%, 510px);
+  margin: 22px auto 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.sx-auth-button {
+  min-height: 50px;
+  padding: 0 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+
+  border: 1px solid rgba(190, 170, 220, 0.25);
+  border-radius: 12px;
+
+  color: #f4effb;
+  background: rgba(255, 255, 255, 0.045);
+
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: default;
+
+  transition: background 0.25s ease, border-color 0.25s ease;
+}
+
+.sx-auth-button:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(190, 170, 220, 0.5);
+}
+
+.sx-google-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+.sx-apple-icon {
+  width: 15px;
+  height: 19px;
+  flex-shrink: 0;
+  color: #ffffff;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 600px) {
+  .sx-auth-buttons {
+    gap: 8px;
+    margin-top: 18px;
+  }
+
+  .sx-auth-button {
+    min-height: 46px;
+    padding: 0 7px;
+    gap: 6px;
+    font-size: 9px;
+  }
+
+  .sx-google-icon {
+    width: 15px;
+    height: 15px;
+  }
+
+  .sx-apple-icon {
+    width: 13px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .sx-auth-buttons {
+    grid-template-columns: 1fr;
+  }
+}
