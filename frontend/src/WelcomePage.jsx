@@ -220,9 +220,9 @@ export default function WelcomePage({ onStart }) {
         {/* FOOTER */}
 
         <footer className="sx-footer" id="about">
-          <span>ShezoraX © 2026</span>
-          <span>Your Intelligent AI Companion.</span>
-        </footer>
+  <span>ShezoraX © 2026. All Rights Reserved.</span>
+  <span>Your Intelligent AI Companion. Built with Intelligence.</span>
+</footer>
 
       </main>
 
