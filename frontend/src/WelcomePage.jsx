@@ -1,5 +1,9 @@
-
 import React, { useState } from "react";
+import {
+  MessageCircle,
+  Lightbulb,
+  CalendarCheck
+} from "lucide-react";
 import "./WelcomePage.css";
 
 const triangles = [
@@ -191,31 +195,37 @@ export default function WelcomePage({ onStart }) {
 
         <section className="sx-features" id="features">
 
-          <article className="sx-feature">
-            <span className="sx-feature-icon">✧</span>
-            <div>
-              <h3>Smart Conversations</h3>
-              <p>Get intelligent answers and assistance.</p>
-            </div>
-          </article>
+  <article className="sx-feature">
+    <span className="sx-feature-icon">
+      <MessageCircle size={21} strokeWidth={1.8} />
+    </span>
+    <div>
+      <h3>Smart Conversations</h3>
+      <p>Get intelligent answers and assistance.</p>
+    </div>
+  </article>
 
-          <article className="sx-feature">
-            <span className="sx-feature-icon">◇</span>
-            <div>
-              <h3>Creative Thinking</h3>
-              <p>Turn your ideas into something amazing.</p>
-            </div>
-          </article>
+  <article className="sx-feature">
+    <span className="sx-feature-icon">
+      <Lightbulb size={21} strokeWidth={1.8} />
+    </span>
+    <div>
+      <h3>Creative Thinking</h3>
+      <p>Turn your ideas into something amazing.</p>
+    </div>
+  </article>
 
-          <article className="sx-feature">
-            <span className="sx-feature-icon">◎</span>
-            <div>
-              <h3>Everyday Productivity</h3>
-              <p>Learn, plan and accomplish more.</p>
-            </div>
-          </article>
+  <article className="sx-feature">
+    <span className="sx-feature-icon">
+      <CalendarCheck size={21} strokeWidth={1.8} />
+    </span>
+    <div>
+      <h3>Everyday Productivity</h3>
+      <p>Learn, plan and accomplish more.</p>
+    </div>
+  </article>
 
-        </section>
+</section>
 
         {/* FOOTER */}
 
