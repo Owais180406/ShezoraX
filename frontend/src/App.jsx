@@ -6883,10 +6883,65 @@ function App() {
       return "User";
     }
   });
-  const [message, setMessage] = useState("");
-  const [messages, setMessages] = useState([]);
-  const [loading, setLoading] = useState(false);
+ const [message, setMessage] = useState("");
 
+const [chatHistory, setChatHistory] = useState(() => {
+  try {
+    return JSON.parse(
+      localStorage.getItem("shezorax-ai-chat-history") || "[]"
+    );
+  } catch {
+    return [];
+  }
+});
+
+const [activeChatId, setActiveChatId] = useState(() => {
+  try {
+    return localStorage.getItem("shezorax-ai-active-chat") || null;
+  } catch {
+    return null;
+  }
+});
+
+const [messages, setMessages] = useState(() => {
+  try {
+    const savedHistory = JSON.parse(
+      localStorage.getItem("shezorax-ai-chat-history") || "[]"
+    );
+
+    const savedActiveId = localStorage.getItem(
+      "shezorax-ai-active-chat"
+    );
+
+    const activeChat = savedHistory.find(
+      (chat) => chat.id === savedActiveId
+    );
+
+    return activeChat?.messages || [];
+  } catch {
+    return [];
+  }
+});
+
+const [chatSearch, setChatSearch] = useState("");
+
+const [loading, setLoading] = useState(false);
+
+useEffect(() => {
+  try {
+    localStorage.setItem(
+      "shezorax-ai-chat-history",
+      JSON.stringify(chatHistory)
+    );
+
+    localStorage.setItem(
+      "shezorax-ai-active-chat",
+      activeChatId || ""
+    );
+  } catch (error) {
+    console.error("AI Chat history save error:", error);
+  }
+}, [chatHistory, activeChatId]);
 
 const [toolsMenuOpen, setToolsMenuOpen] = useState(false);
 const [selectedTool, setSelectedTool] = useState(null);
@@ -7586,6 +7641,70 @@ const matchingVoice = languageVoices.find(voice => {
     }
   };
 
+const createNewChat = () => {
+  const openPreviousChat = (chatId) => {
+  const selectedChat = chatHistory.find(
+    (chat) => chat.id === chatId
+  );
+
+  if (!selectedChat) return;
+
+  setActiveChatId(selectedChat.id);
+  setMessages(selectedChat.messages || []);
+  setMessage("");
+  setActivePage("AI Chat");
+};
+  const newChat = {
+    id: crypto.randomUUID(),
+    title: "New Chat",
+    messages: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  setChatHistory((previous) => [newChat, ...previous]);
+  setActiveChatId(newChat.id);
+  setMessages([]);
+  setMessage("");
+  setActivePage("AI Chat");
+};
+
+const deletePreviousChat = (chatId) => {
+  setChatHistory((previous) =>
+    previous.filter((chat) => chat.id !== chatId)
+  );
+
+  if (activeChatId === chatId) {
+    setActiveChatId(null);
+    setMessages([]);
+    setMessage("");
+  }
+};
+
+const renamePreviousChat = (chatId, newTitle) => {
+  const title = newTitle.trim();
+
+  if (!title) return;
+
+  setChatHistory((previous) =>
+    previous.map((chat) =>
+      chat.id === chatId
+        ? {
+            ...chat,
+            title,
+            updatedAt: new Date().toISOString(),
+          }
+        : chat
+    )
+  );
+};
+
+const filteredChatHistory = chatHistory.filter((chat) =>
+  (chat.title || "")
+    .toLowerCase()
+    .includes(chatSearch.toLowerCase())
+);
+
   /* =========================================================
      GENERAL AI CHAT
      ========================================================= */
@@ -7596,18 +7715,64 @@ const matchingVoice = languageVoices.find(voice => {
         : message.trim();
 
     if (!text || loading) {
-      return;
-    }
+  return;
+}
 
-    setActivePage("AI Chat");
+setActivePage("AI Chat");
 
-    setMessages((previous) => [
-      ...previous,
-      {
-        role: "user",
-        text,
-      },
-    ]);
+let currentChatId = activeChatId;
+
+if (
+  !currentChatId ||
+  !chatHistory.some((chat) => chat.id === currentChatId)
+) {
+  const newChat = {
+    id: crypto.randomUUID(),
+    title:
+      text.length > 40
+        ? text.substring(0, 40) + "..."
+        : text,
+    messages: [],
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+  };
+
+  currentChatId = newChat.id;
+
+  setChatHistory((previous) => [
+    newChat,
+    ...previous,
+  ]);
+
+  setActiveChatId(currentChatId);
+}
+
+setChatHistory((previous) =>
+  previous.map((chat) =>
+    chat.id === currentChatId
+      ? {
+          ...chat,
+          title:
+            chat.title === "New Chat"
+              ? text.substring(0, 40)
+              : chat.title,
+          messages: [
+            ...chat.messages,
+            { role: "user", text },
+          ],
+          updatedAt: new Date().toISOString(),
+        }
+      : chat
+  )
+);
+
+setMessages((previous) => [
+  ...previous,
+  {
+    role: "user",
+    text,
+  },
+]);
 
     setMessage("");
     setLoading(true);
@@ -7635,26 +7800,65 @@ const matchingVoice = languageVoices.find(voice => {
         t("I received your message, but no response was returned.");
 
       setMessages((previous) => [
-        ...previous,
-        {
-          role: "ai",
-          text: reply,
-        },
-      ]);
+  ...previous,
+  {
+    role: "ai",
+    text: reply,
+  },
+]);
 
-      speakText(reply);
+setChatHistory((previous) =>
+  previous.map((chat) =>
+    chat.id === currentChatId
+      ? {
+          ...chat,
+          messages: [
+            ...chat.messages,
+            {
+              role: "ai",
+              text: reply,
+            },
+          ],
+          updatedAt: new Date().toISOString(),
+        }
+      : chat
+  )
+);
+
+speakText(reply);
     } catch (error) {
-      console.error("ShezoraX Chat Error:", error);
+  console.error("ShezoraX Chat Error:", error);
 
-      setMessages((previous) => [
-        ...previous,
-        {
-          role: "ai",
-          text:
-            t("I am unable to connect to the AI service right now. Please check that the ShezoraX backend is running."),
-        },
-      ]);
-    } finally {
+  const errorMessage = t(
+    "I am unable to connect to the AI service right now. Please check that the ShezoraX backend is running."
+  );
+
+  setMessages((previous) => [
+    ...previous,
+    {
+      role: "ai",
+      text: errorMessage,
+    },
+  ]);
+
+  setChatHistory((previous) =>
+    previous.map((chat) =>
+      chat.id === currentChatId
+        ? {
+            ...chat,
+            messages: [
+              ...chat.messages,
+              {
+                role: "ai",
+                text: errorMessage,
+              },
+            ],
+            updatedAt: new Date().toISOString(),
+          }
+        : chat
+    )
+  );
+} finally {
       setLoading(false);
     }
   };
@@ -8032,9 +8236,92 @@ const matchingVoice = languageVoices.find(voice => {
     "Help me build a project",
   ];
 
-  const renderGeneralChat = () => (
-    <section className="chat-section module-chat-section">
-      <div className="chat-card">
+  
+const renderGeneralChat = () => (
+  <section className="chat-section module-chat-section">
+
+    {/* GENERAL AI CHAT HISTORY */}
+    <div className="general-chat-history">
+
+      <div className="general-chat-history-header">
+        <h3>Chat History</h3>
+
+        <button
+          type="button"
+          onClick={createNewChat}
+          className="new-chat-button"
+        >
+          + New Chat
+        </button>
+      </div>
+
+      <input
+        type="text"
+        className="chat-history-search"
+        placeholder="Search your chats..."
+        value={chatSearch}
+        onChange={(event) => setChatSearch(event.target.value)}
+      />
+
+      <div className="chat-history-list">
+        {filteredChatHistory.length === 0 ? (
+          <p className="chat-history-empty">
+            No previous conversations.
+          </p>
+        ) : (
+          filteredChatHistory.map((chat) => (
+            <div
+              key={chat.id}
+              className={
+                "chat-history-item " +
+                (activeChatId === chat.id ? "active" : "")
+              }
+            >
+              <button
+                type="button"
+                className="chat-history-open"
+                onClick={() => openPreviousChat(chat.id)}
+              >
+                {chat.title || "New Chat"}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  const newTitle = window.prompt(
+                    "Enter new chat name:",
+                    chat.title
+                  );
+
+                  if (newTitle !== null) {
+                    renamePreviousChat(chat.id, newTitle);
+                  }
+                }}
+                title="Rename chat"
+              >
+                Rename
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  if (window.confirm("Delete this conversation?")) {
+                    deletePreviousChat(chat.id);
+                  }
+                }}
+                title="Delete chat"
+              >
+                Delete
+              </button>
+            </div>
+          ))
+        )}
+      </div>
+
+    </div>
+
+    <div className="chat-card">
+
         <div className="chat-header">
           <div>
             <span className="eyebrow">{t("PERSONAL AI")}</span>
